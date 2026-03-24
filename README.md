@@ -3,6 +3,7 @@
 ## Private
 
 - Added README file
+- Changed app version from 1.0 to 1.4
 
 ## Public
 
