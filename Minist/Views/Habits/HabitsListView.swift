@@ -15,15 +15,19 @@ struct HabitsListView: View {
         List {
             ForEach(habits.reversed()) { habit in
                 HabitRowView(habit: habit, habitsViewModel: habitsViewModel)
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(EdgeInsets(top: 5, leading: 16, bottom: 5, trailing: 16))
                     .swipeActions(edge: .trailing) {
                         Button(role: .destructive) {
                             habitsViewModel.deleteHabit(habit)
                         } label: {
-                            Label("Delete", systemImage: "trash")
+                            Label("", systemImage: "trash")
                         }
                     }
             }
         }
-        .listRowSpacing(20)
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
     }
 }

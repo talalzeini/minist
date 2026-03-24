@@ -11,3 +11,4 @@
 - Redesigned add button for tasks and habits
 - Updated tasks list layout and styling
 - Replaced automatic daily habit streak update with check-in logic
+- Updated habits list layout and styling
