@@ -10,7 +10,6 @@ import SwiftUI
 struct TaskRowView: View {
     let task: Task
     @ObservedObject var viewModel: ToDoListViewModel
-    @Binding var scrollToTop: Bool
 
     var body: some View {
         HStack {
@@ -38,7 +37,6 @@ struct TaskRowView: View {
                     withAnimation {
                         if let index = viewModel.tasks.firstIndex(where: { $0.id == task.id }) {
                             viewModel.completeTask(at: index)
-                            scrollToTop = false
                         }
                     }
                 }

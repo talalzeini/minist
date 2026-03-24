@@ -18,7 +18,6 @@ struct InputView: View {
     ]
 
     @Binding var newTaskTitle: String
-    @State var scrollToTop: Bool = false
     @FocusState private var textFieldIsFocused: Bool
     var isDarkMode: Bool
 
@@ -32,7 +31,6 @@ struct InputView: View {
 
             Button(action: {
                 addTaskAction()
-                scrollToTop = true
             }) {
                 Image(systemName: "plus.circle.fill")
                     .foregroundColor(isDarkMode ? .white : .black)

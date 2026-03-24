@@ -18,6 +18,9 @@
 		F0229FCF2F7238A900472F6C /* ProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0229FCC2F7238A900472F6C /* ProgressView.swift */; };
 		F0229FD02F7238A900472F6C /* StatsRectangleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0229FCD2F7238A900472F6C /* StatsRectangleView.swift */; };
 		F0229FD12F7238A900472F6C /* CircularIndicatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0229FCB2F7238A900472F6C /* CircularIndicatorView.swift */; };
+		F0229FD32F72478500472F6C /* AddTaskSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0229FD22F72478500472F6C /* AddTaskSheetView.swift */; };
+		F0229FD52F72483200472F6C /* AddItemButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0229FD42F72483200472F6C /* AddItemButton.swift */; };
+		F0229FD72F72490000472F6C /* AddHabitSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0229FD62F72490000472F6C /* AddHabitSheetView.swift */; };
 		F073272F2C8505A2006E30A8 /* MinistApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F073272E2C8505A2006E30A8 /* MinistApp.swift */; };
 		F07327312C8505A3006E30A8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F07327302C8505A3006E30A8 /* Assets.xcassets */; };
 		F07327342C8505A3006E30A8 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F07327332C8505A3006E30A8 /* Preview Assets.xcassets */; };
@@ -42,6 +45,9 @@
 		F0229FCB2F7238A900472F6C /* CircularIndicatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularIndicatorView.swift; sourceTree = "<group>"; };
 		F0229FCC2F7238A900472F6C /* ProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressView.swift; sourceTree = "<group>"; };
 		F0229FCD2F7238A900472F6C /* StatsRectangleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsRectangleView.swift; sourceTree = "<group>"; };
+		F0229FD22F72478500472F6C /* AddTaskSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTaskSheetView.swift; sourceTree = "<group>"; };
+		F0229FD42F72483200472F6C /* AddItemButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddItemButton.swift; sourceTree = "<group>"; };
+		F0229FD62F72490000472F6C /* AddHabitSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddHabitSheetView.swift; sourceTree = "<group>"; };
 		F07327292C8505A2006E30A8 /* Minist.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Minist.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F073272E2C8505A2006E30A8 /* MinistApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MinistApp.swift; sourceTree = "<group>"; };
 		F07327302C8505A3006E30A8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -68,6 +74,7 @@
 		F0229FC72F7235C500472F6C /* Habits */ = {
 			isa = PBXGroup;
 			children = (
+				F0229FD62F72490000472F6C /* AddHabitSheetView.swift */,
 				F0229FC42F7235C500472F6C /* HabitRowView.swift */,
 				F0229FC52F7235C500472F6C /* HabitsListView.swift */,
 				F0229FC62F7235C500472F6C /* HabitsView.swift */,
@@ -129,7 +136,9 @@
 			children = (
 				F0229FCE2F7238A900472F6C /* Progress */,
 				F0229FC72F7235C500472F6C /* Habits */,
+				F0229FD42F72483200472F6C /* AddItemButton.swift */,
 				F073275B2C850657006E30A8 /* ToDoListView.swift */,
+				F0229FD22F72478500472F6C /* AddTaskSheetView.swift */,
 				F01E19EE2D62E1CC00477213 /* EmptyStateView.swift */,
 				F01E19EA2D62E1A400477213 /* TaskListView.swift */,
 				F01E19EC2D62E1B700477213 /* TaskRowView.swift */,
@@ -252,10 +261,13 @@
 				F0229FCA2F7235C500472F6C /* HabitsListView.swift in Sources */,
 				F0229FC12F72357800472F6C /* Habit.swift in Sources */,
 				F07327792C8519B9006E30A8 /* InputView.swift in Sources */,
+				F0229FD72F72490000472F6C /* AddHabitSheetView.swift in Sources */,
 				F0229FC32F72359B00472F6C /* HabitsViewModel.swift in Sources */,
 				F073272F2C8505A2006E30A8 /* MinistApp.swift in Sources */,
 				F07327772C851328006E30A8 /* DateFormatter+Extensions.swift in Sources */,
+				F0229FD32F72478500472F6C /* AddTaskSheetView.swift in Sources */,
 				F073275C2C850657006E30A8 /* ToDoListView.swift in Sources */,
+				F0229FD52F72483200472F6C /* AddItemButton.swift in Sources */,
 				F01E19EB2D62E1A400477213 /* TaskListView.swift in Sources */,
 				F07327702C85067B006E30A8 /* ToDoListViewModel.swift in Sources */,
 				F073277F2C862FC2006E30A8 /* FilterMenuView.swift in Sources */,

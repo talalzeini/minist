@@ -9,7 +9,7 @@ import SwiftUI
 
 struct ToDoListView: View {
     @State private var filter: FilterType = .active
-    @State private var scrollToTop = false
+    @State private var showAddTask = false
     @ObservedObject var viewModel: ToDoListViewModel
     @AppStorage("isDarkMode") private var isDarkMode: Bool = false
 
@@ -48,21 +48,14 @@ struct ToDoListView: View {
 
     var body: some View {
         NavigationView {
-            ScrollViewReader { proxy in
-                VStack(spacing: 0) {
+                ZStack {
                     if filteredTasks.isEmpty {
                         EmptyStateView(message: "No \(navigationBarTitle.lowercased())")
                     } else {
-                        TaskListView(filteredTasks: filteredTasks, proxy: proxy, scrollToTop: $scrollToTop, viewModel: viewModel)
+                        TaskListView(filteredTasks: filteredTasks, viewModel: viewModel)
                     }
-                    InputView(
-                        addTaskAction: {
-                            viewModel.addTask()
-                            scrollToTop = true
-                        },
-                        newTaskTitle: $viewModel.newTaskTitle,
-                        isDarkMode: isDarkMode
-                    )
+                    
+                    AddItemButton(showingAddSheet: $showAddTask)
                 }
                 .navigationBarTitle(navigationBarTitle, displayMode: .inline)
                 .navigationBarItems(
@@ -74,7 +67,14 @@ struct ToDoListView: View {
                     },
                     trailing: FilterMenuView(filter: $filter, isDarkMode: isDarkMode)
                 )
-            }
+                .sheet(isPresented: $showAddTask) {
+                    AddTaskSheetView(
+                        newTaskTitle: $viewModel.newTaskTitle,
+                        addTaskAction: {
+                            viewModel.addTask()
+                        }
+                    )
+                }
         }
     }
 }

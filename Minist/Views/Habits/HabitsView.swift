@@ -12,27 +12,18 @@ struct HabitsView: View {
     @ObservedObject var habitsViewModel: HabitsViewModel
     @AppStorage("isDarkMode") private var isDarkMode: Bool = false
     @State private var showHabitLimitAlert = false
-    
+    @State private var showAddHabit = false
+
     var body: some View {
         NavigationView {
-            VStack(spacing: 0) {
+            ZStack {
                 if habitsViewModel.habits.isEmpty {
                     EmptyStateView(message: "No habits created")
                 } else {
                     HabitsListView(habits: habitsViewModel.habits, habitsViewModel: habitsViewModel)
                 }
                 
-                InputView(
-                    addTaskAction: {
-                        if habitsViewModel.habits.count >= 5 {
-                            showHabitLimitAlert = true
-                        } else {
-                            habitsViewModel.addHabit()
-                        }
-                    },
-                    newTaskTitle: $habitsViewModel.newHabitTitle,
-                    isDarkMode: isDarkMode
-                )
+                AddItemButton(showingAddSheet: $showAddHabit)
             }
             .navigationBarTitle("Habits", displayMode: .inline)
             .navigationBarItems(
@@ -50,7 +41,12 @@ struct HabitsView: View {
                     dismissButton: .default(Text("OK"))
                 )
             }
-            
+            .sheet(isPresented: $showAddHabit) {
+                AddHabitSheetView(
+                    newHabitTitle: $habitsViewModel.newHabitTitle,
+                    addHabitAction: { habitsViewModel.addHabit() }
+                )
+            }
         }
     }
 }
