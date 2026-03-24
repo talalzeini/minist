@@ -11,7 +11,6 @@ struct HabitsView: View {
     
     @ObservedObject var habitsViewModel: HabitsViewModel
     @AppStorage("isDarkMode") private var isDarkMode: Bool = false
-    @State private var showHabitLimitAlert = false
     @State private var showAddHabit = false
 
     var body: some View {
@@ -34,13 +33,6 @@ struct HabitsView: View {
                         .foregroundStyle(isDarkMode ? .white : .black)
                 }
             )
-            .alert(isPresented: $showHabitLimitAlert) {
-                Alert(
-                    title: Text("Limit Reached"),
-                    message: Text("You can only create up to 5 habits."),
-                    dismissButton: .default(Text("OK"))
-                )
-            }
             .sheet(isPresented: $showAddHabit) {
                 AddHabitSheetView(
                     newHabitTitle: $habitsViewModel.newHabitTitle,

@@ -3,6 +3,7 @@
 ## Private
 
 - Removed completed/uncompleted task filters
+- Removed limit on number of habits
 
 ## Public
 
