@@ -11,53 +11,49 @@ struct TaskListView: View {
     let filteredTasks: [Task]
     @ObservedObject var viewModel: ToDoListViewModel
 
+    private var pinnedTasks: [Task] { filteredTasks.reversed().filter { $0.isPinned } }
+    private var otherTasks:  [Task] { filteredTasks.reversed().filter { !$0.isPinned } }
+
     var body: some View {
         List {
-            // Pinned Tasks Section
-            if (!filteredTasks.filter { $0.isPinned }.isEmpty) {
-                Section(header: Text("Pinned Tasks")) {
-                    ForEach(filteredTasks.reversed().filter { $0.isPinned }) { task in
+            if !pinnedTasks.isEmpty {
+                Section {
+                    ForEach(pinnedTasks) { task in
                         TaskRowView(task: task, viewModel: viewModel)
-                            .swipeActions(edge: .trailing) {
-                                Button(role: .destructive) {
-                                    viewModel.deleteTask(task)
-                                } label: {
-                                    Label("Delete", systemImage: "trash")
-                                }
-
-                                Button {
-                                    viewModel.pinTask(at: viewModel.tasks.firstIndex { $0.id == task.id } ?? 0)
-                                } label: {
-                                    Label(task.isPinned ? "Unpin" : "Pin", systemImage: task.isPinned ? "pin.slash.fill" : "pin.fill")
-                                }
-                                .tint(task.isPinned ? .orange : .blue)
-                            }
+                            .listRowBackground(Color.clear)
+                            .listRowSeparator(.hidden)
+                            .listRowInsets(EdgeInsets(top: 5, leading: 16, bottom: 5, trailing: 16))
+                            .swipeActions(edge: .trailing) { swipeButtons(for: task) }
                     }
+                } header: {
+                    Text("PINNED")
+                        .font(.caption2)
+                        .foregroundColor(.secondary)
+                        .kerning(1.5)
                 }
             }
 
-            if (!filteredTasks.filter { !$0.isPinned }.isEmpty) {
-                Section(header: !filteredTasks.filter { $0.isPinned }.isEmpty ? Text("Other Tasks") : Text("")) {
-                    ForEach(filteredTasks.reversed().filter { !$0.isPinned }) { task in
+            if !otherTasks.isEmpty {
+                Section {
+                    ForEach(otherTasks) { task in
                         TaskRowView(task: task, viewModel: viewModel)
-                            .swipeActions(edge: .trailing) {
-                                Button(role: .destructive) {
-                                    viewModel.deleteTask(task)
-                                } label: {
-                                    Label("Delete", systemImage: "trash")
-                                }
-
-                                Button {
-                                    viewModel.pinTask(at: viewModel.tasks.firstIndex { $0.id == task.id } ?? 0)
-                                } label: {
-                                    Label(task.isPinned ? "Unpin" : "Pin", systemImage: task.isPinned ? "pin.slash.fill" : "pin.fill")
-                                }
-                                .tint(task.isPinned ? .orange : .blue)
-                            }
+                            .listRowBackground(Color.clear)
+                            .listRowSeparator(.hidden)
+                            .listRowInsets(EdgeInsets(top: 5, leading: 16, bottom: 5, trailing: 16))
+                            .swipeActions(edge: .trailing) { swipeButtons(for: task) }
+                    }
+                } header: {
+                    if !pinnedTasks.isEmpty {
+                        Text("OTHER")
+                            .font(.caption2)
+                            .foregroundColor(.secondary)
+                            .kerning(1.5)
                     }
                 }
             }
         }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
         .alert(isPresented: $viewModel.showMaxPinsAlert) {
             Alert(
                 title: Text("Limit Reached"),
@@ -65,6 +61,23 @@ struct TaskListView: View {
                 dismissButton: .default(Text("OK"))
             )
         }
-        .listRowSpacing(20)
+    }
+
+    @ViewBuilder
+    private func swipeButtons(for task: Task) -> some View {
+        Button(role: .destructive) {
+            viewModel.deleteTask(task)
+        } label: {
+            Label("", systemImage: "trash")
+        }
+        .tint(.red)
+
+        Button {
+            viewModel.pinTask(at: viewModel.tasks.firstIndex { $0.id == task.id } ?? 0)
+        } label: {
+            Label(task.isPinned ? "" : "",
+                  systemImage: task.isPinned ? "pin.slash.fill" : "pin.fill")
+        }
+        .tint(task.isPinned ? .orange : .blue)
     }
 }
