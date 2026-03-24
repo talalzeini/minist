@@ -10,35 +10,45 @@ import SwiftUI
 struct HabitRowView: View {
     let habit: Habit
     @ObservedObject var habitsViewModel: HabitsViewModel
-    
-    var body: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(habit.title)
-                    .font(.headline)
-                Text("Started on \(DateFormatter.customDateFormatter.string(from: habit.dateStarted))")
-                    .font(.caption)
-                    .foregroundColor(.gray)
-            }
-            Spacer()
-            
-            Text("\(daysSinceStarted()) day\(daysSinceStarted() == 1 ? "" : "s")")
-                .font(.headline)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 4)
-                .background(habitsViewModel.backgroundColor(for: daysSinceStarted()))
-                .foregroundColor(.white)
-                .cornerRadius(8)
-        }
-        .contentShape(Rectangle())
-        .padding(.vertical, 8)
+
+    private var isCheckedInToday: Bool {
+        guard let last = habit.lastCheckedIn else { return false }
+        return Calendar.current.isDate(last, inSameDayAs: Date())
     }
-    
-    private func daysSinceStarted() -> Int {
-        let calendar = Calendar.current
-        let startOfDay = calendar.startOfDay(for: habit.dateStarted)
-        let today = calendar.startOfDay(for: Date())
-        let components = calendar.dateComponents([.day], from: startOfDay, to: today)
-        return components.day ?? 0
+
+    var body: some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(habit.title)
+                    .font(.body)
+                    .fontWeight(.medium)
+                Text("Started \(DateFormatter.customDateFormatter.string(from: habit.dateStarted))")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+            }
+
+            Spacer()
+
+            if habit.streak > 0 {
+                Text("\(habit.streak)d")
+                    .font(.caption)
+                    .fontWeight(.semibold)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(habitsViewModel.backgroundColor(for: habit.streak))
+                    .foregroundColor(.white)
+                    .cornerRadius(8)
+            }
+
+            Image(systemName: isCheckedInToday ? "checkmark.circle.fill" : "circle")
+                .font(.system(size: 22))
+                .foregroundColor(.primary)
+                .padding(.leading, 4)
+                .onTapGesture {
+                    withAnimation {
+                        habitsViewModel.toggleCheckIn(for: habit)
+                    }
+                }
+        }
     }
 }

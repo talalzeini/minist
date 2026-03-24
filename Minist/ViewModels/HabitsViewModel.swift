@@ -35,7 +35,37 @@ class HabitsViewModel: ObservableObject {
             saveHabits()
         }
     }
-    
+
+    /// Toggles today's check-in. Checking in continues or starts the streak.
+    /// Tapping again on the same day undoes the check-in.
+    func toggleCheckIn(for habit: Habit) {
+        guard let index = habits.firstIndex(where: { $0.id == habit.id }) else { return }
+        var updated = habits[index]
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+
+        if let last = updated.lastCheckedIn, calendar.isDate(last, inSameDayAs: today) {
+            // Already checked in today — undo it
+            updated.streak = max(0, updated.streak - 1)
+            updated.lastCheckedIn = updated.streak > 0
+                ? calendar.date(byAdding: .day, value: -1, to: today)
+                : nil
+        } else {
+            // Check in today
+            let yesterday = calendar.date(byAdding: .day, value: -1, to: today)
+            if let last = updated.lastCheckedIn, let yesterday,
+               calendar.isDate(last, inSameDayAs: yesterday) {
+                updated.streak += 1   // continue streak
+            } else {
+                updated.streak = 1    // start fresh (gap in check-ins)
+            }
+            updated.lastCheckedIn = today
+        }
+
+        habits[index] = updated
+        saveHabits()
+    }
+
     func saveHabits() {
         do {
             let data = try JSONEncoder().encode(habits)
@@ -57,18 +87,11 @@ class HabitsViewModel: ObservableObject {
     
     func backgroundColor(for streak: Int) -> Color {
         switch streak {
-        case 0...3:
-            return Color.red
-        case 4...7:
-            return Color.orange
-        case 8...14:
-            return Color.yellow
-        case 15...29:
-            return Color.green
-        case 30...:
-            return Color.green
-        default:
-            return Color.gray
+        case 0...3:  return .red
+        case 4...7:  return .orange
+        case 8...14: return .yellow
+        case 15...:  return .green
+        default:     return .gray
         }
     }
 }
