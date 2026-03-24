@@ -8,10 +8,23 @@
 import SwiftUI
 
 struct ToDoListView: View {
-    @State private var filter: FilterType = .all
+    @State private var filter: FilterType = .active
     @State private var scrollToTop = false
     @ObservedObject var viewModel: ToDoListViewModel
     @AppStorage("isDarkMode") private var isDarkMode: Bool = false
+
+    private var activeTasks: [Task] {
+        let calendar = Calendar.current
+        let sevenDaysAgo = calendar.date(
+            byAdding: .day, value: -7,
+            to: calendar.startOfDay(for: Date())
+        ) ?? Date()
+        return viewModel.tasks.filter { task in
+            if !task.isCompleted { return true }
+            let completedDate = task.dateCompleted ?? task.dateCreated
+            return completedDate >= sevenDaysAgo
+        }
+    }
 
     private var filteredTasks: [Task] {
         let calendar = Calendar.current
@@ -24,14 +37,14 @@ struct ToDoListView: View {
             return viewModel.tasks.filter { calendar.isDateInToday($0.dateCreated) }
         case .yesterday:
             return viewModel.tasks.filter { calendar.isDateInYesterday($0.dateCreated) }
-        case .all:
-            return viewModel.tasks
+        case .active:
+            return activeTasks
         }
     }
 
     private var navigationBarTitle: String {
         switch filter {
-        case .all: return "Tasks"
+        case .active: return "Tasks"
         case .completed: return "Completed Tasks"
         case .notCompleted: return "Uncompleted Tasks"
         case .today: return "Today's Tasks"
