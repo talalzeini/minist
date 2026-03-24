@@ -15,6 +15,8 @@ class ToDoListViewModel: ObservableObject {
     private let userDefaults = UserDefaults.standard
     private let tasksKey: String
 
+    @Published var showMaxPinsAlert: Bool = false
+
     init(tasksKey: String) {
         self.tasksKey = tasksKey
         loadTasks()
@@ -36,7 +38,7 @@ class ToDoListViewModel: ObservableObject {
 
     func addTask(isCompleted: Bool) {
         guard !newTaskTitle.isEmpty else { return }
-        let newTask = Task(title: newTaskTitle, dateCreated: Date.now, isCompleted: isCompleted, dateCompleted: nil)
+        let newTask = Task(title: newTaskTitle, dateCreated: Date.now, isCompleted: isCompleted, dateCompleted: nil, isPinned: false)
         tasks.append(newTask)
         newTaskTitle = ""
         saveTasks()
@@ -47,6 +49,30 @@ class ToDoListViewModel: ObservableObject {
             tasks.remove(at: index)
             saveTasks()
         }
+    }
+
+    func pinTask(at index: Int) {
+        var task = tasks[index]
+
+        // If the task is already pinned, unpin it
+        if task.isPinned {
+            task.isPinned = false
+        } else {
+            // Check how many tasks are currently pinned
+            let pinnedTasksCount = tasks.filter { $0.isPinned }.count
+
+            // Only allow pinning if there are less than 3 pinned tasks
+            if pinnedTasksCount < 3 {
+                task.isPinned = true
+            } else {
+                // Show alert if there are already 3 pinned tasks
+                showMaxPinsAlert = true
+                return
+            }
+        }
+
+        tasks[index] = task
+        saveTasks()
     }
 
     func saveTasks() {
