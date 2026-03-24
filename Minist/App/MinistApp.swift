@@ -12,11 +12,22 @@ struct MinistApp: App {
     
     @AppStorage("isDarkMode") private var isDarkMode: Bool = false
     @StateObject var viewModel = ToDoListViewModel(tasksKey: "tasksKey")
-    
+    @StateObject var habitsViewModel = HabitsViewModel(habitsKey: "habitsKey")
+
     var body: some Scene {
         WindowGroup {
-            ToDoListView(viewModel: viewModel)
-                .preferredColorScheme(isDarkMode ? .dark : .light)
+            TabView{
+                ToDoListView(viewModel: viewModel)
+                    .tabItem {
+                        Label("Tasks", systemImage:"checklist")
+                    }
+
+                HabitsView(habitsViewModel: habitsViewModel)
+                    .tabItem {
+                        Label("Habits", systemImage: "repeat.circle.fill")
+                    }
+            }
+            .preferredColorScheme(isDarkMode ? .dark : .light)
         }
     }
 }

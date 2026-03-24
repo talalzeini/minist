@@ -10,6 +10,11 @@
 		F01E19EB2D62E1A400477213 /* TaskListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F01E19EA2D62E1A400477213 /* TaskListView.swift */; };
 		F01E19ED2D62E1B700477213 /* TaskRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F01E19EC2D62E1B700477213 /* TaskRowView.swift */; };
 		F01E19EF2D62E1CC00477213 /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F01E19EE2D62E1CC00477213 /* EmptyStateView.swift */; };
+		F0229FC12F72357800472F6C /* Habit.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0229FC02F72357800472F6C /* Habit.swift */; };
+		F0229FC32F72359B00472F6C /* HabitsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0229FC22F72359B00472F6C /* HabitsViewModel.swift */; };
+		F0229FC82F7235C500472F6C /* HabitsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0229FC62F7235C500472F6C /* HabitsView.swift */; };
+		F0229FC92F7235C500472F6C /* HabitRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0229FC42F7235C500472F6C /* HabitRowView.swift */; };
+		F0229FCA2F7235C500472F6C /* HabitsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0229FC52F7235C500472F6C /* HabitsListView.swift */; };
 		F073272F2C8505A2006E30A8 /* MinistApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F073272E2C8505A2006E30A8 /* MinistApp.swift */; };
 		F07327312C8505A3006E30A8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F07327302C8505A3006E30A8 /* Assets.xcassets */; };
 		F07327342C8505A3006E30A8 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F07327332C8505A3006E30A8 /* Preview Assets.xcassets */; };
@@ -26,6 +31,11 @@
 		F01E19EC2D62E1B700477213 /* TaskRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskRowView.swift; sourceTree = "<group>"; };
 		F01E19EE2D62E1CC00477213 /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
 		F0229FBE2F72320F00472F6C /* README.md */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = README.md; sourceTree = "<group>"; };
+		F0229FC02F72357800472F6C /* Habit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Habit.swift; sourceTree = "<group>"; };
+		F0229FC22F72359B00472F6C /* HabitsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitsViewModel.swift; sourceTree = "<group>"; };
+		F0229FC42F7235C500472F6C /* HabitRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitRowView.swift; sourceTree = "<group>"; };
+		F0229FC52F7235C500472F6C /* HabitsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitsListView.swift; sourceTree = "<group>"; };
+		F0229FC62F7235C500472F6C /* HabitsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitsView.swift; sourceTree = "<group>"; };
 		F07327292C8505A2006E30A8 /* Minist.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Minist.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F073272E2C8505A2006E30A8 /* MinistApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MinistApp.swift; sourceTree = "<group>"; };
 		F07327302C8505A3006E30A8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -49,6 +59,16 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		F0229FC72F7235C500472F6C /* Habits */ = {
+			isa = PBXGroup;
+			children = (
+				F0229FC42F7235C500472F6C /* HabitRowView.swift */,
+				F0229FC52F7235C500472F6C /* HabitsListView.swift */,
+				F0229FC62F7235C500472F6C /* HabitsView.swift */,
+			);
+			path = Habits;
+			sourceTree = "<group>";
+		};
 		F07327202C8505A2006E30A8 = {
 			isa = PBXGroup;
 			children = (
@@ -91,6 +111,7 @@
 		F07327562C85061F006E30A8 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				F0229FC72F7235C500472F6C /* Habits */,
 				F073275B2C850657006E30A8 /* ToDoListView.swift */,
 				F01E19EE2D62E1CC00477213 /* EmptyStateView.swift */,
 				F01E19EA2D62E1A400477213 /* TaskListView.swift */,
@@ -104,6 +125,7 @@
 		F07327632C85066C006E30A8 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				F0229FC02F72357800472F6C /* Habit.swift */,
 				F07327622C85066C006E30A8 /* Task.swift */,
 			);
 			path = Models;
@@ -112,6 +134,7 @@
 		F073276E2C85067B006E30A8 /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
+				F0229FC22F72359B00472F6C /* HabitsViewModel.swift */,
 				F073276B2C85067B006E30A8 /* ToDoListViewModel.swift */,
 			);
 			path = ViewModels;
@@ -204,7 +227,12 @@
 			buildActionMask = 2147483647;
 			files = (
 				F01E19EF2D62E1CC00477213 /* EmptyStateView.swift in Sources */,
+				F0229FC82F7235C500472F6C /* HabitsView.swift in Sources */,
+				F0229FC92F7235C500472F6C /* HabitRowView.swift in Sources */,
+				F0229FCA2F7235C500472F6C /* HabitsListView.swift in Sources */,
+				F0229FC12F72357800472F6C /* Habit.swift in Sources */,
 				F07327792C8519B9006E30A8 /* InputView.swift in Sources */,
+				F0229FC32F72359B00472F6C /* HabitsViewModel.swift in Sources */,
 				F073272F2C8505A2006E30A8 /* MinistApp.swift in Sources */,
 				F07327772C851328006E30A8 /* DateFormatter+Extensions.swift in Sources */,
 				F073275C2C850657006E30A8 /* ToDoListView.swift in Sources */,
