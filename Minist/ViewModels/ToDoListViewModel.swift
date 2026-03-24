@@ -36,9 +36,9 @@ class ToDoListViewModel: ObservableObject {
         saveTasks()
     }
 
-    func addTask(isCompleted: Bool) {
+    func addTask() {
         guard !newTaskTitle.isEmpty else { return }
-        let newTask = Task(title: newTaskTitle, dateCreated: Date.now, isCompleted: isCompleted, dateCompleted: nil, isPinned: false)
+        let newTask = Task(title: newTaskTitle, dateCreated: Date.now, isCompleted: false, dateCompleted: nil, isPinned: false)
         tasks.append(newTask)
         newTaskTitle = ""
         saveTasks()

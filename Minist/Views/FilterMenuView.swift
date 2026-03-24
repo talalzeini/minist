@@ -8,7 +8,7 @@
 import SwiftUI
 
 enum FilterType: Equatable {
-    case active, completed, notCompleted, today, yesterday
+    case active, today, yesterday
 }
 
 struct FilterMenuView: View {
@@ -25,12 +25,6 @@ struct FilterMenuView: View {
             }
             Button(action: { filter = .yesterday }) {
                 Label("Yesterday", systemImage: filter == .yesterday ? "checkmark.circle.fill" : "")
-            }
-            Button(action: { filter = .completed }) {
-                Label("Completed", systemImage: filter == .completed ? "checkmark.circle.fill" : "")
-            }
-            Button(action: { filter = .notCompleted }) {
-                Label("Uncompleted", systemImage: filter == .notCompleted ? "checkmark.circle.fill" : "")
             }
         } label: {
             Image(systemName: "line.3.horizontal.decrease.circle")

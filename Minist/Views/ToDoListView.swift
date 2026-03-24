@@ -29,10 +29,6 @@ struct ToDoListView: View {
     private var filteredTasks: [Task] {
         let calendar = Calendar.current
         switch filter {
-        case .completed:
-            return viewModel.tasks.filter { $0.isCompleted }
-        case .notCompleted:
-            return viewModel.tasks.filter { !$0.isCompleted }
         case .today:
             return viewModel.tasks.filter { calendar.isDateInToday($0.dateCreated) }
         case .yesterday:
@@ -45,8 +41,6 @@ struct ToDoListView: View {
     private var navigationBarTitle: String {
         switch filter {
         case .active: return "Tasks"
-        case .completed: return "Completed Tasks"
-        case .notCompleted: return "Uncompleted Tasks"
         case .today: return "Today's Tasks"
         case .yesterday: return "Yesterday's Tasks"
         }
@@ -63,7 +57,7 @@ struct ToDoListView: View {
                     }
                     InputView(
                         addTaskAction: {
-                            viewModel.addTask(isCompleted: filter == .completed)
+                            viewModel.addTask()
                             scrollToTop = true
                         },
                         newTaskTitle: $viewModel.newTaskTitle,
