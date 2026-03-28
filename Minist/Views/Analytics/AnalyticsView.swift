@@ -1,5 +1,5 @@
 //
-// ProgressView.swift
+// AnalyticsView.swift
 // Minist
 //
 // Created by Tech With Talal on 4/6/25.
@@ -8,7 +8,7 @@
 import SwiftUI
 import Charts
 
-struct ProgressView: View {
+struct AnalyticsView: View {
     @ObservedObject var viewModel: ToDoListViewModel
     @ObservedObject var habitsViewModel: HabitsViewModel
     
@@ -45,7 +45,7 @@ struct ProgressView: View {
                     EmptyStateView(message: "No habits created")
                 }
             }
-            .navigationBarTitle("Progress", displayMode: .inline)
+            .navigationBarTitle("Analytics", displayMode: .inline)
             .navigationBarItems(
                 leading: Button(action: {
                     isDarkMode.toggle()

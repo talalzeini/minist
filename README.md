@@ -4,6 +4,7 @@
 
 - Removed completed/uncompleted task filters
 - Removed limit on number of habits
+- Rebranded Progress section as Analytics
 
 ## Public
 

@@ -27,9 +27,9 @@ struct MinistApp: App {
                         Label("Habits", systemImage: "repeat.circle.fill")
                     }
 
-                ProgressView(viewModel: viewModel, habitsViewModel: habitsViewModel)
+                AnalyticsView(viewModel: viewModel, habitsViewModel: habitsViewModel)
                     .tabItem {
-                        Label("Progress", systemImage: "chart.bar.fill")
+                        Label("Analytics", systemImage: "chart.bar.fill")
                     }
             }
             .preferredColorScheme(isDarkMode ? .dark : .light)
