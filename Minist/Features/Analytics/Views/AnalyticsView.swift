@@ -1,99 +1,105 @@
 //
-// AnalyticsView.swift
-// Minist
+//  AnalyticsView.swift
+//  Minist
 //
-// Created by Tech With Talal on 4/6/25.
+//  Created by Talal El Zeini on 4/6/25.
 //
 
 import SwiftUI
-import Charts
 
 struct AnalyticsView: View {
     @ObservedObject var viewModel: ToDoListViewModel
     @ObservedObject var habitsViewModel: HabitsViewModel
-    
-    @AppStorage("isDarkMode") private var isDarkMode: Bool = false
-    
-    var body: some View {
-        NavigationView {
-            VStack(spacing: 20) {
-                HStack(spacing: 16) {
-                    StatsRectangleView(title: "Today", count: tasksCompletedToday, total: uncompletedTasks, dateRange: todayDate)
-                }
-                .padding(.horizontal)
-                
-                HStack(spacing: 16) {
-                    StatsRectangleView(title: "This Week", count: tasksCompletedThisWeek, total: uncompletedTasks, dateRange: weekRange)
-                }
-                .padding(.horizontal)
-                
-                if !habitsViewModel.habits.isEmpty {
-                    Chart {
-                        ForEach(habitsViewModel.habits) { habit in
-                            let streak = daysSince(habit.dateStarted)
-                            BarMark(
-                                x: .value("Habit", habit.title),
-                                y: .value("Days", streak)
-                            )
-                            .foregroundStyle(habitsViewModel.backgroundColor(for: streak))
-                        }
-                    }
-                    .frame(height: 250)
-                    .padding()
-                    
-                } else {
-                    EmptyStateView(message: "No habits created")
-                }
-            }
-            .navigationBarTitle("Analytics", displayMode: .inline)
-            .navigationBarItems(
-                leading: Button(action: {
-                    isDarkMode.toggle()
-                }) {
-                    Image(systemName: isDarkMode ? "circle.lefthalf.filled" : "circle.lefthalf.filled.inverse")
-                        .foregroundStyle(isDarkMode ? .white : .black)
-                }
-            )
-        }
+
+    private let calendar = Calendar.current
+
+    // MARK: - Task stats
+
+    var totalCompleted: Int {
+        viewModel.tasks.filter { $0.isCompleted }.count
     }
-    
-    var tasksCompletedToday: Int {
+
+    var totalTasks: Int { viewModel.tasks.count }
+
+    var completionRate: Int {
+        guard totalTasks > 0 else { return 0 }
+        return Int((Double(totalCompleted) / Double(totalTasks)) * 100)
+    }
+
+    var completedToday: Int {
         viewModel.tasks.filter {
-            $0.isCompleted && Calendar.current.isDateInToday($0.dateCompleted ?? .distantPast)
+            $0.isCompleted && calendar.isDateInToday($0.dateCompleted ?? .distantPast)
         }.count
     }
-    
-    var tasksCompletedThisWeek: Int {
+
+    var createdToday: Int {
+        viewModel.tasks.filter { calendar.isDateInToday($0.dateCreated) }.count
+    }
+
+    var completedThisWeek: Int {
         viewModel.tasks.filter {
             $0.isCompleted &&
-            Calendar.current.isDate($0.dateCompleted ?? .distantPast, equalTo: Date(), toGranularity: .weekOfYear)
+            calendar.isDate($0.dateCompleted ?? .distantPast, equalTo: Date(), toGranularity: .weekOfYear)
         }.count
     }
-    
-    var uncompletedTasks: Int {
+
+    var createdThisWeek: Int {
         viewModel.tasks.filter {
-            !$0.isCompleted
+            calendar.isDate($0.dateCreated, equalTo: Date(), toGranularity: .weekOfYear)
         }.count
     }
-    
-    var todayDate: String {
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateStyle = .medium
-        return dateFormatter.string(from: Date())
+
+    var currentStreak: Int {
+        var streak = 0
+        var checkDate = calendar.startOfDay(for: Date())
+        while true {
+            let hasCompletion = viewModel.tasks.contains {
+                guard let completed = $0.dateCompleted else { return false }
+                return calendar.isDate(completed, inSameDayAs: checkDate)
+            }
+            guard hasCompletion else { break }
+            streak += 1
+            checkDate = calendar.date(byAdding: .day, value: -1, to: checkDate) ?? checkDate
+        }
+        return streak
     }
-    
-    var weekRange: String {
-        let calendar = Calendar.current
-        let startOfWeek = calendar.date(from: calendar.dateComponents([.yearForWeekOfYear, .weekOfYear], from: Date()))!
-        let endOfWeek = calendar.date(byAdding: .day, value: 6, to: startOfWeek)!
-        
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateStyle = .short
-        
-        return "\(dateFormatter.string(from: startOfWeek)) - \(dateFormatter.string(from: endOfWeek))"
+
+    var last7Days: [DayData] {
+        let fmt = DateFormatter()
+        fmt.dateFormat = "EEE"
+        return (0..<7).reversed().compactMap { offset -> DayData? in
+            guard let date = calendar.date(byAdding: .day, value: -offset, to: Date()) else { return nil }
+            let completed = viewModel.tasks.filter {
+                $0.isCompleted && calendar.isDate($0.dateCompleted ?? .distantPast, inSameDayAs: date)
+            }.count
+            return DayData(label: fmt.string(from: date), completed: completed, isToday: calendar.isDateInToday(date))
+        }
     }
-    
-    func daysSince(_ date: Date) -> Int {
-        Calendar.current.dateComponents([.day], from: date, to: Date()).day ?? 0
+
+    // MARK: - Body
+
+    var body: some View {
+        NavigationView {
+            ScrollView {
+                VStack(spacing: 14) {
+                    AnalyticsSummaryCard(
+                        totalCompleted: totalCompleted,
+                        completionRate: completionRate,
+                        currentStreak: currentStreak
+                    )
+                    HStack(spacing: 14) {
+                        AnalyticsPeriodCard(title: "Today", completed: completedToday, total: createdToday)
+                        AnalyticsPeriodCard(title: "This Week", completed: completedThisWeek, total: createdThisWeek)
+                    }
+                    AnalyticsWeeklyChartCard(last7Days: last7Days)
+                    if !habitsViewModel.habits.isEmpty {
+                        AnalyticsHabitsCard(habitsViewModel: habitsViewModel)
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+            }
+            .navigationBarTitle("Analytics", displayMode: .inline)
+        }
     }
 }

@@ -16,11 +16,14 @@
 		F0229FC92F7235C500472F6C /* HabitRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0229FC42F7235C500472F6C /* HabitRowView.swift */; };
 		F0229FCA2F7235C500472F6C /* HabitsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0229FC52F7235C500472F6C /* HabitsListView.swift */; };
 		F0229FCF2F7238A900472F6C /* AnalyticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0229FCC2F7238A900472F6C /* AnalyticsView.swift */; };
-		F0229FD02F7238A900472F6C /* StatsRectangleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0229FCD2F7238A900472F6C /* StatsRectangleView.swift */; };
-		F0229FD12F7238A900472F6C /* CircularIndicatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0229FCB2F7238A900472F6C /* CircularIndicatorView.swift */; };
 		F0229FD32F72478500472F6C /* AddTaskSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0229FD22F72478500472F6C /* AddTaskSheetView.swift */; };
 		F0229FD52F72483200472F6C /* AddItemButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0229FD42F72483200472F6C /* AddItemButton.swift */; };
 		F0229FD72F72490000472F6C /* AddHabitSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0229FD62F72490000472F6C /* AddHabitSheetView.swift */; };
+		F0229FF62F783DC300472F6C /* AnalyticsSummaryCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0229FF52F783DC300472F6C /* AnalyticsSummaryCard.swift */; };
+		F0229FF82F783DCE00472F6C /* AnalyticsPeriodCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0229FF72F783DCE00472F6C /* AnalyticsPeriodCard.swift */; };
+		F0229FFF2F783E2700472F6C /* DayData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0229FFE2F783E2700472F6C /* DayData.swift */; };
+		F022A0012F783E4E00472F6C /* AnalyticsWeeklyChartCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F022A0002F783E4E00472F6C /* AnalyticsWeeklyChartCard.swift */; };
+		F022A0032F783E6000472F6C /* AnalyticsHabitsCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F022A0022F783E6000472F6C /* AnalyticsHabitsCard.swift */; };
 		F073272F2C8505A2006E30A8 /* MinistApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F073272E2C8505A2006E30A8 /* MinistApp.swift */; };
 		F07327312C8505A3006E30A8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F07327302C8505A3006E30A8 /* Assets.xcassets */; };
 		F07327342C8505A3006E30A8 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F07327332C8505A3006E30A8 /* Preview Assets.xcassets */; };
@@ -41,12 +44,15 @@
 		F0229FC42F7235C500472F6C /* HabitRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitRowView.swift; sourceTree = "<group>"; };
 		F0229FC52F7235C500472F6C /* HabitsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitsListView.swift; sourceTree = "<group>"; };
 		F0229FC62F7235C500472F6C /* HabitsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitsView.swift; sourceTree = "<group>"; };
-		F0229FCB2F7238A900472F6C /* CircularIndicatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularIndicatorView.swift; sourceTree = "<group>"; };
 		F0229FCC2F7238A900472F6C /* AnalyticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsView.swift; sourceTree = "<group>"; };
-		F0229FCD2F7238A900472F6C /* StatsRectangleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsRectangleView.swift; sourceTree = "<group>"; };
 		F0229FD22F72478500472F6C /* AddTaskSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTaskSheetView.swift; sourceTree = "<group>"; };
 		F0229FD42F72483200472F6C /* AddItemButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddItemButton.swift; sourceTree = "<group>"; };
 		F0229FD62F72490000472F6C /* AddHabitSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddHabitSheetView.swift; sourceTree = "<group>"; };
+		F0229FF52F783DC300472F6C /* AnalyticsSummaryCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsSummaryCard.swift; sourceTree = "<group>"; };
+		F0229FF72F783DCE00472F6C /* AnalyticsPeriodCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsPeriodCard.swift; sourceTree = "<group>"; };
+		F0229FFE2F783E2700472F6C /* DayData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayData.swift; sourceTree = "<group>"; };
+		F022A0002F783E4E00472F6C /* AnalyticsWeeklyChartCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsWeeklyChartCard.swift; sourceTree = "<group>"; };
+		F022A0022F783E6000472F6C /* AnalyticsHabitsCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsHabitsCard.swift; sourceTree = "<group>"; };
 		F07327292C8505A2006E30A8 /* Minist.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Minist.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F073272E2C8505A2006E30A8 /* MinistApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MinistApp.swift; sourceTree = "<group>"; };
 		F07327302C8505A3006E30A8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -72,6 +78,7 @@
 		F0229FCE2F7238A900472F6C /* Analytics */ = {
 			isa = PBXGroup;
 			children = (
+				F0229FFD2F783E2100472F6C /* Models */,
 				F0229FF22F783A9A00472F6C /* Views */,
 			);
 			path = Analytics;
@@ -166,9 +173,11 @@
 		F0229FF22F783A9A00472F6C /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				F0229FCB2F7238A900472F6C /* CircularIndicatorView.swift */,
 				F0229FCC2F7238A900472F6C /* AnalyticsView.swift */,
-				F0229FCD2F7238A900472F6C /* StatsRectangleView.swift */,
+				F0229FF52F783DC300472F6C /* AnalyticsSummaryCard.swift */,
+				F0229FF72F783DCE00472F6C /* AnalyticsPeriodCard.swift */,
+				F022A0002F783E4E00472F6C /* AnalyticsWeeklyChartCard.swift */,
+				F022A0022F783E6000472F6C /* AnalyticsHabitsCard.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -188,6 +197,14 @@
 				F01E19EE2D62E1CC00477213 /* EmptyStateView.swift */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		F0229FFD2F783E2100472F6C /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F0229FFE2F783E2700472F6C /* DayData.swift */,
+			);
+			path = Models;
 			sourceTree = "<group>";
 		};
 		F07327202C8505A2006E30A8 = {
@@ -316,18 +333,21 @@
 				F01E19EF2D62E1CC00477213 /* EmptyStateView.swift in Sources */,
 				F0229FC82F7235C500472F6C /* HabitsView.swift in Sources */,
 				F0229FCF2F7238A900472F6C /* AnalyticsView.swift in Sources */,
-				F0229FD02F7238A900472F6C /* StatsRectangleView.swift in Sources */,
-				F0229FD12F7238A900472F6C /* CircularIndicatorView.swift in Sources */,
 				F0229FC92F7235C500472F6C /* HabitRowView.swift in Sources */,
 				F0229FCA2F7235C500472F6C /* HabitsListView.swift in Sources */,
+				F0229FF62F783DC300472F6C /* AnalyticsSummaryCard.swift in Sources */,
 				F0229FC12F72357800472F6C /* Habit.swift in Sources */,
 				F0229FD72F72490000472F6C /* AddHabitSheetView.swift in Sources */,
+				F022A0032F783E6000472F6C /* AnalyticsHabitsCard.swift in Sources */,
 				F0229FC32F72359B00472F6C /* HabitsViewModel.swift in Sources */,
+				F0229FF82F783DCE00472F6C /* AnalyticsPeriodCard.swift in Sources */,
+				F022A0012F783E4E00472F6C /* AnalyticsWeeklyChartCard.swift in Sources */,
 				F073272F2C8505A2006E30A8 /* MinistApp.swift in Sources */,
 				F07327772C851328006E30A8 /* DateFormatter+Extensions.swift in Sources */,
 				F0229FD32F72478500472F6C /* AddTaskSheetView.swift in Sources */,
 				F073275C2C850657006E30A8 /* ToDoListView.swift in Sources */,
 				F0229FD52F72483200472F6C /* AddItemButton.swift in Sources */,
+				F0229FFF2F783E2700472F6C /* DayData.swift in Sources */,
 				F01E19EB2D62E1A400477213 /* TaskListView.swift in Sources */,
 				F07327702C85067B006E30A8 /* ToDoListViewModel.swift in Sources */,
 				F073277F2C862FC2006E30A8 /* FilterMenuView.swift in Sources */,
